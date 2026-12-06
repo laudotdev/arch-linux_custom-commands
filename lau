@@ -1,0 +1,150 @@
+
+#!/bin/bash
+ if [ "$1" == "g-st" ]; then
+     git status
+elif [ "$1" == "g-init" ]; then 
+     git init
+elif [ "$1" == "g-add" ]; then
+     git add $2
+elif [ "$1" == "g-cm" ]; then
+     git commit -m "$2"
+elif [ "$1" == "g-ps" ]; then
+     git push
+elif [ "$1" == "g-pl" ]; then
+     git pull 
+elif [ "$1" == "g-co" ]; then
+     git checkout $2
+elif [ "$1" == "g-br" ]; then
+     git branch
+elif [ "$1" == "g-lg" ]; then
+     git log --online --graph --decorate
+elif [ "$1" == "g-undo" ]; then 
+     git restore $2
+elif [ "$1" == "g-clone" ]; then
+     git clone $2
+elif [ "$1" == "g-diff" ]; then
+     git diff
+elif [ "$1" == "g-remote" ]; then
+     git remote -v
+elif [ "$1" == "g-acp" ]; then
+     git add. && git commit -m "$2" && git push
+
+elif [ "$1" == "g-help" ] || [ -z "$1" ]; then
+     echo "-------------------------------------------------------------------------------------"
+     echo "                                  LAU GIT COMMANDS                                   "
+     echo " "
+     echo " g-st         -        git status"
+     echo " g-add        -        git add"
+     echo " g-cm         -        git commit -m "message" "
+     echo " g-ps         -        git push"
+     echo " g-pl         -        git pull"
+     echo " g-co         -        git checkout branch"
+     echo " g-br         -        git branch"
+     echo " g-lg         -        git log"
+     echo " g-undo       -        git restore file.txt"
+     echo " g-clone      -        git clone 'url'"
+     echo " g-diff       -        git diff"
+     echo " g-remote     -        git remote -v"
+     echo " g-acp        -        isahang git add . && git commit -m "message" && git push"
+     echo ""
+     echo "-------------------------------------------------------------------------------------"
+elif [ "$1" == "vs" ]; then
+    flatpak run com.visualstudio.code   
+elif [ "$1" == "fire" ]; then
+    firefox
+elif [ "$1" == "fld" ]; then
+    org.kde.dolphin
+elif [ "$1" == "office" ]; then
+    onlyoffice-desktopeditors
+elif [ "$1" == "c" ]; then
+    clear
+elif [ "$1" == "py-v" ]; then
+    python3 --version
+elif [ "$1" == "sd" ]; then
+    shutdown now
+elif [ "$1" == "rt" ]; then
+    reboot
+elif [ "$1" == "lock" ]; then
+    loginctl lock-session
+elif [ "$1" == "wfon" ]; then
+    nmcli radio wifi on
+elif [ "$1" == "wfoff" ]; then
+    nmcli radio wifi off
+elif [ "$1" == "ls-wifi" ]; then
+    nmcli dev wifi list
+elif [ "$1" == "bton" ]; then
+    sudo systemctl start bluetooth
+    sleep 1
+    
+    if bluetoothctl power on; then
+    	echo "bluetooth on successfully"
+    else
+        echo "failed to on bluetooth"
+    fi
+elif [ "$1" == "btoff" ]; then
+    if bluetoothctl power off; then
+        echo "bluetooth off successfully"
+    else
+        echo "failed to off bluetooth"
+    fi
+elif [ "$1" == "ilauv" ]; then
+    echo "I love Arch Linux by John Laurence"
+elif [ "$1" = "linux" ]; then
+    echo "======================================"
+    echo "    LAU LINUX INFO via Arch Linux"
+    echo "======================================"
+    echo "Owner    : laurence-linux"
+    echo "Hostname : lau-linuz"
+    echo "OS       : $(. /etc/os-release && echo "$PRETTY_NAME")"
+    echo "Kernel   : $(uname -r)"
+    echo "CPU      : $(lscpu | grep 'Model name' | cut -d ':' -f2 | xargs)"
+    echo "RAM      : $(free -h | awk '/Mem:/ {print $2}')"
+    echo "Message  : Hello World!"
+    echo "======================================"
+elif [ "$1" == "--help" ] || [ "$1" == "-h" ]; then
+    echo "LAU - Laurence's Application Utility"
+    echo ""
+    echo "Commands:"
+    echo ""
+    echo "  linux           -        Show systems info"
+    echo "  fire            -        Open Firefox"
+    echo "  vs              -        Open VSCode"
+    echo "  py              -        Open PyCharm"
+    echo "  py-v            -        Show python version"
+    echo "  ip              -        Show IP Address"
+    echo "  brave           -        Open Brave"
+    echo "  office          -        Open Only Office"
+    echo "  c               -        Clear terminal chats"  
+    echo "  fld             -        Open Files"
+    echo "  wfon            -        Wifi on"
+    echo "  wfoff           -        Wifi off"
+    echo "  ls-wifi         -        Show available wifi"
+    echo "  sd              -        Shutdown"
+    echo "  rt              -        Restart"
+    echo "  logout          -        Logout"
+    echo "  bton            -        Bluetooth on"
+    echo "  btoff           -        Bluetooth off"
+    echo "  ilauv           -        I Love Arch Linux"
+    echo ""
+    echo "Options:"
+    echo "  --help, -h, g-help      -        Show this help message"
+    exit 0
+elif [ "$1" == "brave" ]; then
+    flatpak run com.brave.Browser
+elif [ "$1" == "py" ]; then
+    pycharm
+elif [ "$1" == "ip" ]; then
+    ip -4 addr show | grep -E 'inet' | grep -v '127.0.0.1'
+elif [  -z "$1"  ]; then
+    echo "LAU - Laurence's Application Utility"
+    echo "Run 'lau --help' to see all commands"
+elif [ "$1" == "ai" ]; then
+    cd ~/lau-ai
+    python -u app.py
+#elif [ "$1" == "stcode" ]; then
+#   python3 /home/laurence-linux/lau-stcode/lau/main.py
+else
+    echo "Error: Unknown command '$1'"
+    echo "Type: 'lau --help, lau -h, lau g-help' to see all commands"
+fi
+
